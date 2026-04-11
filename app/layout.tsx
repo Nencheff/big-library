@@ -29,16 +29,16 @@ export default function RootLayout({
 }>) {
   return (
 	<html lang="en">
-		<body
-			className={`${nunitoSans.className} ${lato.variable} antialiased`}
-		>
+		<body className={`${nunitoSans.className} ${lato.variable} antialiased`}>
 			<div 
-				className="grid grid-rows-[115px_1fr_20px] items-center min-h-screen gap-16 font-[family-name:var(--font-geist-sans)] max-w-[2560px]"
+				className="grid grid-rows-[115px_1fr_20px] items-center min-h-screen gap-16 font-[family-name:var(--font-geist-sans)] max-w-[2560px] m-auto"
 			>
 				<Header>
 					<Navbar />
 				</Header>
-				{children}  
+
+				{children}
+
 				<Footer />
 			</div>
 		</body>

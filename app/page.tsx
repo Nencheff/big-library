@@ -36,7 +36,6 @@ export default function Home() {
 					width={627}
 					height={627}
 				/>
-
 			</section>
 		</main>
 	);
