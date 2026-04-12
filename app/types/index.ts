@@ -40,3 +40,14 @@ export type CategoryPageProps = {
     categoryName: BookCategorySlug
   }>
 }
+
+export type BooksPageProps = {
+    searchParams: {
+        query?: string
+    }
+}
+
+export type BooksGridProps = {
+    title: string
+    books: Book[]
+}
