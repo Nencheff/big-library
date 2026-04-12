@@ -46,8 +46,8 @@ export default async function BookDetailPage ({ params }: BookDetailPageProps ) 
             </Pill>
 
             <footer className="text-sm text-gray-500">
-                <time dateTime={book.dateAdded}>
-                Added on {new Date(book.dateAdded).toLocaleDateString()}
+                <time dateTime={book.dateAdded} suppressHydrationWarning>
+                Added on {book.dateAdded}
                 </time>
             </footer>
             </section>

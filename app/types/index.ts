@@ -42,9 +42,9 @@ export type CategoryPageProps = {
 }
 
 export type BooksPageProps = {
-    searchParams: {
+    searchParams: Promise<{
         query?: string
-    }
+    }>
 }
 
 export type BooksGridProps = {

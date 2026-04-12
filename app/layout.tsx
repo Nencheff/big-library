@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Lato, Nunito_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
@@ -20,6 +20,19 @@ const lato = Lato({
 export const metadata: Metadata = {
   title: "Big Library",
   description: "Big Library by Scrimba.com",
+  formatDetection: {
+    telephone: false,
+    date: false,
+    address: false,
+    email: false,
+  }
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
 };
 
 export default function RootLayout({
