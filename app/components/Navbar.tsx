@@ -2,6 +2,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import BigLibraryLogo from "@/public/biglibrary-logo.png"
 
 export default function Navbar() {
     const pathname = usePathname()
@@ -11,7 +12,7 @@ export default function Navbar() {
             <nav className='flex items-center justify-between width-full'>
                 <Link href="/">
                     <Image
-                    src="/biglibrary-logo.png"
+                    src={BigLibraryLogo}
                     alt="Big Library logo"
                     width={115}
                     height={115}
