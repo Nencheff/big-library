@@ -12,3 +12,11 @@ export function getBookById(id: string | number): Promise<Book> {
     }
     return Promise.resolve(book)
 }
+
+export function getCategoryBySlug(categoryName: string): Promise<Book[]> {
+    const categoryBooks = booksData.filter((c) => c.category === categoryName)
+    if (categoryBooks.length === 0) {
+        throw new Error(`No books found for category ${categoryName}`)
+    }
+    return Promise.resolve(categoryBooks)
+}

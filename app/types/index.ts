@@ -32,3 +32,11 @@ export type PillProps = {
   className?: string
   role?: string
 }
+
+export type BookCategorySlug = "fiction" | "non-fiction" | "romance" | 'fantasy' | 'thriller' | 'horror' | 'historical' | 'biography' | 'self-help'
+
+export type CategoryPageProps = {
+  params: Promise<{
+    categoryName: BookCategorySlug
+  }>
+}

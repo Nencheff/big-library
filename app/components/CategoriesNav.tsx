@@ -5,6 +5,7 @@ import Link from "next/link";
 export default async function CategoriesNav() {
     const books = await getAllBooks();
     const uniqueCategories = [...new Set(books.map((book) => book.category.toLowerCase()))];
+    
     return (
         <aside className="sticky top-0 w-full border-b border-gray-200 md:fixed md:w-64 md:top-1/2 md:-translate-y-1/2 md:border-none" >
             <div className="relative">
@@ -18,7 +19,7 @@ export default async function CategoriesNav() {
                         {uniqueCategories.map((category) => (
                             <Link
                                 key={category}
-                                href={`/books/${category}`}
+                                href={`/books/categories/${category}`}
                                 className="text-[14px] text-black-500 hover:underline mr-4 uppercase self-start"
                             >                      
                                 {category}

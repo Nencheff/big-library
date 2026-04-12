@@ -15,7 +15,9 @@ export default async function BookDetailPage ({ params }: BookDetailPageProps ) 
             <figure className="relative overflow-hidden rounded-lg shadow-lg aspect-square">
             <Image
                 src={book.image}
-                alt={`3D book of ${book.name}`}
+                alt={`Book of ${book.name}`}
+                width={300}
+                height={300}
                 className="absolute inset-0 object-cover w-full h-full"
             />
             </figure>
@@ -42,12 +44,6 @@ export default async function BookDetailPage ({ params }: BookDetailPageProps ) 
             >
                 {book.category}
             </Pill>
-
-            {/* <div className="mb-6 prose prose-lg max-w-none">
-                <p className="leading-relaxed text-gray-700">
-                {book.description}
-                </p>
-            </div> */}
 
             <footer className="text-sm text-gray-500">
                 <time dateTime={book.dateAdded}>

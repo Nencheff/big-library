@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 
 export default function Navbar() {
     const pathname = usePathname()
+    
     return (
         <>
             <nav className='flex items-center justify-between width-full'>
