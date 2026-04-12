@@ -20,10 +20,10 @@ export default function Navbar() {
                 </Link>
 
                 <ul className="flex flex-nowrap gap-8">
-                    <li><Link href="/books">Books</Link></li>
-                    <li><Link href="/about">About</Link></li>
-                    {pathname === '/about' && (
-                        <li><Link href="/about/contact">Contact</Link></li>
+                    <li><Link href="/books" className={pathname.startsWith('/books') ? 'underline' : ''}>Books</Link></li>
+                    <li><Link href="/about" className={pathname.startsWith('/about') ? 'underline' : ''}>About</Link></li>
+                    {pathname.startsWith('/about') && (
+                        <li><Link href="/about/contact" className={pathname === '/about/contact' ? 'underline' : ''}>: Contact</Link></li>
                     )}
                 </ul>
             </nav>

@@ -1,9 +1,12 @@
 
+'use client'
 import getAllBooks from "@/app/lib/books";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-export default async function CategoriesNav() {
-    const books = await getAllBooks();
+export default function CategoriesNav() {
+    const books = getAllBooks();
+    const pathname = usePathname();
     const uniqueCategories = [...new Set(books.map((book) => book.category.toLowerCase()))];
     
     return (
@@ -13,14 +16,14 @@ export default async function CategoriesNav() {
                 <div className="absolute top-0 left-0 w-6 h-[40px] pointer-events-none bg-gradient-to-l from-transparent to-white md:hidden" />
                 <nav className="w-full overflow-x-auto md:overflow-visible scrollbar-hide">
                     <ul className="flex px-4 py-3 whitespace-nowrap md:flex-col md:p-0 md:space-x-0 md:space-y-3">
-                        <Link href="/books" className="uppercase text-black-500 hover:underline mr-4 text-[14px] self-start">
+                        <Link href="/books" className={`uppercase text-black-500 hover:underline mr-4 text-[14px] self-start ${pathname === '/books' ? 'underline' : ''}`}>
                             All
                         </Link>
                         {uniqueCategories.map((category) => (
                             <Link
                                 key={category}
                                 href={`/books/categories/${category}`}
-                                className="text-[14px] text-black-500 hover:underline mr-4 uppercase self-start"
+                                className={`text-[14px] text-black-500 hover:underline mr-4 uppercase self-start ${pathname === `/books/categories/${category}` ? 'underline' : ''}`}
                             >                      
                                 {category}
                             </Link>
